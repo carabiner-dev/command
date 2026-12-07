@@ -3,7 +3,7 @@ module github.com/carabiner-dev/command
 go 1.26.0
 
 require (
-	github.com/carabiner-dev/hasher v0.2.4
+	github.com/carabiner-dev/hasher v0.3.0
 	github.com/chainguard-dev/clog v1.8.1
 	github.com/in-toto/attestation v1.2.0
 	github.com/policylabs/signer v0.7.0
@@ -21,8 +21,8 @@ require (
 	github.com/samber/slog-common v0.21.0 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
-	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
