@@ -132,6 +132,67 @@ attestCmd := &cobra.Command{
 subjectOpts.AddFlags(attestCmd)
 ```
 
+## Keeping the help short
+
+Options sets add up. A command that takes a few of them ends up with
+dozens of flags, most of which most people never set. A flag can say how
+often it is needed, and the help then shows the common ones and says how
+many it left out:
+
+```
+Flags:
+      --sigstore-roots string   roots file
+      --strict                  be strict
+
+Global Flags:
+  -h, --help                   show the help of the command
+      --help-all group[=all]   show the help with every flag, or with those of one group (--help-all=<group>)
+
+4 more flags not shown: sigstore (2), spiffe (2).
+Use --help-all to see them, or --help-all=<group> for those of one group.
+```
+
+A flag left out of the help works the same as any other and completes
+in the shell. `--help-all` shows every flag, and `--help-all=sigstore`
+the flags of one group next to the common ones.
+
+**In an options set**, give the flags a tier and mark them once they are
+registered:
+
+```go
+func (o *Options) Config() *command.OptionsSetConfig {
+    return &command.OptionsSetConfig{
+        FlagPrefix: "sigstore", // also the name of the group
+        Flags: map[string]command.FlagConfig{
+            "roots":    {Long: "roots", Help: "roots file"},
+            "instance": {Long: "instance", Help: "instance to use", Tier: command.TierAdvanced},
+        },
+    }
+}
+
+func (o *Options) AddFlags(cmd *cobra.Command) {
+    // ... register the flags ...
+    o.Config().MarkFlags(cmd)
+}
+```
+
+A set whose flags are mostly advanced sets `Tier: command.TierAdvanced`
+on the config and `Tier: command.TierCommon` on the few that are not.
+Flags are common unless they say otherwise.
+
+**In the application**, install the help on the root command, and have
+the last word on what each command shows:
+
+```go
+command.InstallTieredHelp(rootCmd)
+
+// After the options sets have added their flags:
+command.Promote(verifyCmd, "sigstore-instance")
+command.Demote(verifyCmd, "strict")
+```
+
+Installing it changes nothing until some flag is advanced.
+
 ## Contributing
 
 This goal of this package is to to keep reusable sets of flags that have
