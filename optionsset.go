@@ -19,6 +19,16 @@ type OptionsSet interface {
 type OptionsSetConfig struct {
 	FlagPrefix string
 	Flags      map[string]FlagConfig
+
+	// Tier is the tier of the flags of the set that do not name their
+	// own. The zero value makes them common. See Tier.
+	Tier Tier
+
+	// Group names the flags of the set in the help: it is what the
+	// note about the flags left out calls them, and what --help-all
+	// takes to show them alone. When empty it is the FlagPrefix. Flags
+	// with neither belong to no group.
+	Group string
 }
 
 func (c *OptionsSetConfig) LongFlag(id string) string {
@@ -54,4 +64,8 @@ type FlagConfig struct {
 	Short string
 	Long  string
 	Help  string
+
+	// Tier says whether the flag shows in the short help. The zero
+	// value follows the tier of the set. See Tier.
+	Tier Tier
 }
