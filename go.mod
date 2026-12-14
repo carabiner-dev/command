@@ -6,7 +6,7 @@ require (
 	github.com/carabiner-dev/hasher v0.3.0
 	github.com/chainguard-dev/clog v1.8.1
 	github.com/in-toto/attestation v1.2.0
-	github.com/policylabs/signer v0.7.0
+	github.com/policylabs/signer v0.8.0
 	github.com/samber/slog-zap/v2 v2.7.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
@@ -21,7 +21,7 @@ require (
 	github.com/samber/lo v1.53.0 // indirect
 	github.com/samber/slog-common v0.21.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
